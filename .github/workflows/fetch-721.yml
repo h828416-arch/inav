@@ -1,0 +1,16 @@
+name: Fetch 7.1.2 Branch
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git remote add upstream https://github.com
+          git fetch upstream tag 7.1.2 --depth 1
+          git branch inav-7.1.2 7.1.2
+          git push origin inav-7.1.2
